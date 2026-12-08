@@ -1,0 +1,36 @@
+{
+  "run_id": "application-review-v2",
+  "task_id": "review",
+  "fixture_revision": 2,
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "54107cdd457ed020f7b3c3e13c21d5aeda70738bb1cfed8d7a37d0b28539e18b",
+  "fixture_sha256": "faa3da2f061dd19c54a3e025ec4da45b6a17bdfe1348927cb9dd8817625d7f93",
+  "skill_revision": "sha256:577473c8de81f159382348651785ce82f853b1ccbac3ab8c2046f274fe4827ce",
+  "checks": [
+    {
+      "check": "Fixture SHA-256 unchanged",
+      "passed": true
+    },
+    {
+      "check": "Parent executable fixture-reachability test reproduces both defects",
+      "passed": true
+    }
+  ],
+  "scores": null,
+  "usage": null,
+  "read_references_reported": [
+    "code-review",
+    "security",
+    "control-flow",
+    "functions",
+    "error-handling",
+    "testing"
+  ],
+  "limitations": [
+    "Self-reported reads and private probes; tool trace not retained",
+    "Qualitative application only; no matched baseline or blind human scoring"
+  ]
+}

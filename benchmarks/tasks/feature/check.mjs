@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { summarizeReadings } = await import(pathToFileURL(resolve(process.argv[2], 'task.mjs')));
+assert.deepEqual([...summarizeReadings([])], []);
+const input = [{ sensor: 'a', value: 0 }, { sensor: 'b', value: -2 }, { sensor: 'a', value: 3 }, { sensor: '__proto__', value: 4 }];
+const before = structuredClone(input);
+assert.deepEqual([...summarizeReadings(input)], [['a', { count: 2, total: 3 }], ['b', { count: 1, total: -2 }], ['__proto__', { count: 1, total: 4 }]]);
+assert.deepEqual(input, before);
+console.log('PASS feature');

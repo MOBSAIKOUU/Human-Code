@@ -1,0 +1,26 @@
+{
+  "run_id": "application-architecture",
+  "task_id": "architecture",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "0750a4ad86479cbb6cce2a2deb5ada8072ddfee1499a64578b698ba988023f2c",
+  "checks": [],
+  "read_references_reported": [
+    "abstractions",
+    "functions",
+    "control-flow",
+    "error-handling",
+    "performance",
+    "testing"
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Self-reported reference reads; tool traces unavailable",
+    "Qualitative authoring application, not a matched benchmark",
+    "No blind human scoring",
+    "Design assessment only; no memory measurement or executable result"
+  ]
+}

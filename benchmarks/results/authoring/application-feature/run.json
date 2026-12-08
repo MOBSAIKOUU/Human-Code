@@ -1,0 +1,28 @@
+{
+  "run_id": "application-feature",
+  "task_id": "feature",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "fcc432132419811ac0f2a6de6972d7cee21968cb4aea564559c49a92a5c3b744",
+  "checks": [
+    {
+      "command": "node benchmarks/tasks/feature/check.mjs <candidate>",
+      "exit_code": 0
+    }
+  ],
+  "read_references_reported": [
+    "naming",
+    "control-flow",
+    "functions",
+    "testing"
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Self-reported reference reads; tool traces unavailable",
+    "Qualitative authoring application, not a matched benchmark",
+    "No blind human scoring"
+  ]
+}

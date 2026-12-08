@@ -1,0 +1,33 @@
+{
+  "run_id": "application-review",
+  "task_id": "review",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "7f2b5f86a6209bf11f3816f6cd210b526ecf98865d19c8cd4d0cdc2a6ac123b9",
+  "checks": [
+    {
+      "check": "Original fixture byte-for-byte unchanged",
+      "passed": true
+    }
+  ],
+  "read_references_reported": [
+    "code-review",
+    "control-flow",
+    "functions",
+    "error-handling",
+    "security",
+    "testing"
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Self-reported reference reads; tool traces unavailable",
+    "Qualitative authoring application, not a matched benchmark",
+    "No blind human scoring",
+    "Fixture duplicated the skill examples; do not use to assess general review ability"
+  ],
+  "evidence_status": "superseded: answer-contaminated fixture; excluded from generalization evidence",
+  "skill_source_archive": "../skill-before-review.zip"
+}

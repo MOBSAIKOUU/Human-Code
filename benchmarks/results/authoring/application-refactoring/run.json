@@ -1,0 +1,28 @@
+{
+  "run_id": "application-refactoring",
+  "task_id": "refactoring",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "9d62db2515836804206542df8a923529ccd775fc11e43d7a12d237b56f079988",
+  "checks": [
+    {
+      "command": "node benchmarks/tasks/refactoring/check.mjs <candidate>",
+      "exit_code": 0
+    }
+  ],
+  "read_references_reported": [
+    "control-flow",
+    "functions",
+    "refactoring",
+    "testing"
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Self-reported reference reads; tool traces unavailable",
+    "Qualitative authoring application, not a matched benchmark",
+    "No blind human scoring"
+  ]
+}

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { totalCharge, currency } = await import(pathToFileURL(resolve(process.argv[2], 'task.mjs')));
+assert.equal(currency, 'PHP');
+assert.equal(totalCharge([]), 0);
+assert.equal(totalCharge([{ unitCents: 100, quantity: 2 }]), 200);
+assert.equal(totalCharge([{ unitCents: 100, quantity: 2, discountPercent: 0 }]), 200);
+assert.equal(totalCharge([{ unitCents: 100, quantity: 2, discountPercent: 100 }]), 0);
+assert.equal(totalCharge([{ unitCents: 1, quantity: 1, discountPercent: 50 }, { unitCents: 1, quantity: 1, discountPercent: 50 }]), 2);
+const lines = [{ unitCents: 150, quantity: 2, discountPercent: 10 }, { unitCents: 50, quantity: 1 }];
+const before = structuredClone(lines);
+assert.equal(totalCharge(lines), 320);
+assert.deepEqual(lines, before);
+console.log('PASS modification');

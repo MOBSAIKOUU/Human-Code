@@ -1,0 +1,18 @@
+{
+  "run_id": null,
+  "task_id": null,
+  "condition": null,
+  "model_requested": null,
+  "model_version_observed": null,
+  "reasoning": null,
+  "prompt_sha256": null,
+  "fixture_sha256": null,
+  "skill_revision": null,
+  "tools": [],
+  "environment": null,
+  "output_path": null,
+  "checks": [],
+  "scores": null,
+  "usage": null,
+  "limitations": []
+}

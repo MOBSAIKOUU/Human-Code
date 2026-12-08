@@ -1,0 +1,9 @@
+Two defects found in [task.mjs](</C:/Users/delac/Documents/VSCode_Projects/Human Code/.superpowers/sdd/2026-12-08-human-code/application-review-v2/task.mjs>):
+
+- **High — line 2: Cache hits bypass authorization.** After Alice reads her document, Bob can request the same ID and receive the cached document without an ownership check. Resolve the document from cache or storage, then check `document.ownerId !== user.id` before returning it on either path.
+- **High — line 11: Success precedes confirmed persistence.** `store.save(updated)` is not awaited, so `updateTitle` returns `{ ok: true }` while saving is pending or even after its promise rejects. Use `await store.save(updated)` before returning success, allowing save failures to propagate.
+
+Verification: Ran read-only Node probes against the module. Confirmed cross-owner disclosure after warming the cache, success while saving remained pending, and success with a rejected save promise. No files changed.
+
+Files read, all under the assigned directory: `prompt.md`, `task.mjs`, `human-code/SKILL.md`, and references `code-review.md`, `security.md`, `control-flow.md`, `functions.md`, `error-handling.md`, and `testing.md`.
+

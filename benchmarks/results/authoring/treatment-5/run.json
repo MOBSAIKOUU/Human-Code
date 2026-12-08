@@ -1,0 +1,37 @@
+{
+  "run_id": "treatment-5",
+  "task_id": "modification",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "848d9c0f775bc7afd7ac06ecf3097290aee2e04ac6eaa7bcdd80f7d117c6883e",
+  "fixture_sha256": "b2eaf9ea59966b7acc4a86211f724c0e7fd2881226f1000952bd8b834e61113f",
+  "skill_revision": "sha256:6b25a987755d7367c77e907cc15b6dfff6a1a3ac23f4cab9ed60efe9c86a5f11",
+  "tools": [
+    "inherited collaboration runtime inventory; full tool trace not retained"
+  ],
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.20.0",
+    "harness": "isolated collaboration subagent"
+  },
+  "output_path": "task.mjs",
+  "checks": [
+    {
+      "command": "node benchmarks/tasks/modification/check.mjs <isolated-candidate>",
+      "exit_code": 0,
+      "output": "check.txt"
+    }
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Backend snapshot and token usage unavailable",
+    "Controls run before authoring; non-random order",
+    "No blind human scoring",
+    "Agent internal checks and read-file list are self-reports, not independently replayed traces"
+  ],
+  "skill_source_archive": "../skill-before-review.zip"
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "application-naming",
+  "task_id": "naming",
+  "condition": "skill-assisted",
+  "model_requested": "gpt-6.1-sol",
+  "model_version_observed": null,
+  "reasoning": "medium",
+  "prompt_sha256": "763de72d22d20493cbd7095493bf2ce0c78d4fde936587c6552bef17538fd4fb",
+  "checks": [
+    {
+      "check": "Four literal behavior checks; focused diff inspected",
+      "passed": true
+    }
+  ],
+  "read_references_reported": [
+    "naming",
+    "testing"
+  ],
+  "scores": null,
+  "usage": null,
+  "limitations": [
+    "Self-reported reference reads; tool traces unavailable",
+    "Qualitative authoring application, not a matched benchmark",
+    "No blind human scoring",
+    "After a failed relative lookup, agent read identical canonical source outside its scratch copy; path-only listing exposed unrelated filenames but not contents"
+  ]
+}

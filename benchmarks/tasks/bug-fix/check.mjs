@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { reserve } = await import(pathToFileURL(resolve(process.argv[2], 'task.mjs')));
+const stock = new Map([['a', 5], ['b', 2]]);
+const requests = [{ sku: 'a', quantity: 2 }, { sku: 'a', quantity: 3 }];
+assert.deepEqual([...reserve(stock, requests)], [['a', 0], ['b', 2]]);
+assert.deepEqual([...stock], [['a', 5], ['b', 2]]);
+assert.deepEqual(requests, [{ sku: 'a', quantity: 2 }, { sku: 'a', quantity: 3 }]);
+assert.notEqual(reserve(stock, []), stock);
+for (const quantity of [0, -1, 0.5, NaN]) assert.throws(() => reserve(stock, [{ sku: 'a', quantity }]));
+assert.throws(() => reserve(stock, [{ sku: 'missing', quantity: 1 }]));
+assert.throws(() => reserve(stock, [{ sku: 'a', quantity: 3 }, { sku: 'a', quantity: 3 }]));
+assert.throws(() => reserve(stock, [{ sku: 'a', quantity: 1 }, { sku: 'b', quantity: 3 }]));
+assert.deepEqual([...stock], [['a', 5], ['b', 2]]);
+console.log('PASS bug-fix');
